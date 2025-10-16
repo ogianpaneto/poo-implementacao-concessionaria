@@ -1,13 +1,23 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.edu.ifes.poo.concessionaria;
 
-/**
- *
- * @author davi_
- */
-public class Funcionario {
+public class Funcionario extends Pessoa {
+    protected double salario;
     
+    // Construtores
+    public Funcionario(String nome, String cpf, int dia, int mes, int ano, double salario){
+        super(nome, cpf, dia, mes, ano);
+        this.salario = salario;
+    }
+    
+    // Aqui vai os gets que vamos precisar
+    
+    // Metodos 
+    public double getSalario(int mes, int ano)  {
+        return this.salario;
+    }
+    
+    @Override
+    public String toString() {
+        return "";
+    }
 }

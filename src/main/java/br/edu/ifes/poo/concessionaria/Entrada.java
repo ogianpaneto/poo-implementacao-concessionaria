@@ -1,10 +1,12 @@
+package br.edu.ifes.poo.concessionaria;
+
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 /**
  * Classe com as rotinas de entrada e saída do projeto
- * @author Hilario Seibel Junior e Davi Henrique Comério Gian Luca Decote Paneto Neves
+ * @author Hilario Seibel Junior e Davi Henrique Comério e Gian Luca Decote Paneto Neves
  */
 public class Entrada {
     public Scanner input;
