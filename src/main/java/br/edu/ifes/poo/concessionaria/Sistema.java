@@ -1,3 +1,5 @@
+// 有趣的塞贝尔
+
 package br.edu.ifes.poo.concessionaria;
 
 import java.util.ArrayList;
@@ -55,13 +57,15 @@ public class Sistema {
     }
     public void listarVeiculos() {
         System.out.println("Veículos cadastrados:");
-
+        
         if (veiculos.isEmpty()) {
             System.out.println("Nenhum veículo cadastrado");
         }
         else {
+            int i = 1;
             for (Veiculo c : this.veiculos) {
-                System.out.println(c);
+                System.out.println(i + ") " + c);
+                i++;
             }
         }
     }
@@ -127,7 +131,12 @@ public class Sistema {
             for (Venda vda: vdo.getVendidos()) {
                 if (vda.getData().getAno() == ano && vda.getData().getMes() == mes) {
                     System.out.println("Vendedor: " + vdo.nome + "(Salário neste mês: R$" + vdo.getSalario(mes, ano) + ")");
-                    
+                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
+                    // conferir essa linha aqui depois
+                    System.out.println("Cliente: " + vda.getCliente().toString());
+                    System.out.println("Valor da venda: R$" + vda.valor());
+                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println("***************************************");
                     total += vda.valor();
                 }
             }
@@ -135,9 +144,49 @@ public class Sistema {
         System.out.println("Total: R$" + total);
     }
     public void relatorio(int ano) {
-        
+        double total = 0.0;
+
+        System.out.println("*** RELATÓRIO DE VENDAS ANUAL DE " + ano + " ***");
+        for (Vendedor vdo: this.vendedores) {
+            for (Venda vda: vdo.getVendidos()) {
+                if (vda.getData().getAno() == ano) {
+                    System.out.println("Vendedor: " + vdo.nome);
+                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
+                    // conferir essa linha aqui depois tb
+                    System.out.println("Cliente: " + vda.getCliente().toString());
+                    System.out.println("Valor da venda: R$" + vda.valor());
+                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println("***************************************");
+                    total += vda.valor();
+                }
+            }
+        }
+        System.out.println("Total: R$" + total);
     }
-    public void relatorio(Vendedor vendedor) {
-        
+    public void relatorio(String cpf) {
+        Vendedor vdo = null;
+        for (Vendedor v: this.vendedores) {
+            if (v.getCpf().equals(cpf)) {
+                vdo = v;
+            }
+        }
+        if (vdo == null) {
+            System.out.println("Nenhum vendedor com esse CPF foi encontrado.");
+            return;
+        }
+
+        double total = 0.0;
+        System.out.println("*** RELATÓRIO DE VENDAS DO VENDEDOR ***");
+        System.err.println("Vendas do vendedor " + vdo.getNome() + " :");
+        for (Venda vda: vdo.getVendidos()) {
+                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
+                    // conferir essa linha aqui depois tb
+                    System.out.println("Cliente: " + vda.getCliente().toString());
+                    System.out.println("Valor da venda: R$" + vda.valor());
+                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println("***************************************");
+                    total += vda.valor();
+        }
+        System.out.println("Total: R$" + total);
     }
 }

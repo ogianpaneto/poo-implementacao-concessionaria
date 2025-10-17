@@ -23,6 +23,22 @@ public class Veiculo {
         return this.valor;
     }
 
+    public String getModelo() {
+        return this.modelo;
+    }
+
+    public int getAnoModelo() {
+        return this.anoMod;
+    }
+
+    public int getAnoFabricacao() {
+        return this.anoFab;
+    }
+
+    public String getMarca() {
+        return this.marca;
+    }
+
     // Metodos
     public double getAutonomia() {
         return 0.0;

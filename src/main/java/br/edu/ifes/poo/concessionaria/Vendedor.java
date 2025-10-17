@@ -12,10 +12,14 @@ public class Vendedor extends Funcionario {
         this.comissao = comissao;
         this.vendidos = vendidos;
     }
+    public Vendedor(String nome, String cpf, int dia, int mes, int ano, double salario, double comissao) {
+        super(nome, cpf, dia, mes, ano, salario);
+        this.comissao = comissao;
+    }
     
     // Aqui vai os gets que vamos precisar
     public ArrayList<Venda> getVendidos() {
-        return this.vendidos
+        return this.vendidos;
     }
 
     // Metodos
@@ -48,5 +52,10 @@ public class Vendedor extends Funcionario {
     
     public void addVenda(Venda v) {
         this.vendidos.add(v); 
+    }
+
+    @Override
+    public String toString() {
+        return this.nome + " - CPF: " + this.cpf;
     }
 }

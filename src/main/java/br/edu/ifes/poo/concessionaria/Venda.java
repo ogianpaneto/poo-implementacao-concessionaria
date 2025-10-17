@@ -14,6 +14,14 @@ public class Venda {
         return this.d;
     }
 
+    public Veiculo getVeiculo() {
+        return this.veiculo;
+    }
+
+    public Cliente getCliente() {
+        return this.cliente;
+    }
+
     // Metodos
     public double valor() {
         // retorna valor total da venda menos desconto
@@ -35,4 +43,10 @@ public class Venda {
         // retorna string com informacoes da venda
         return "Veiculo: " + this.veiculo.toString() + "\nCliente: " + this.cliente.toString() + "\nValor da venda: R$" + this.valor() + "\nData: " + this.d.toString();
     }
+
+    // public String relat() {
+    //     String msg = "Vendedor: " + this.nome + "(Salário neste mês: R$" + this.getSalario(mes, ano) + ")" + "\n" +
+    //                 "Veículo: " + v.toString();
+    //     return msg;
+    // }
 }

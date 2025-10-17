@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 /**
  * Classe com as rotinas de entrada e saída do projeto
- * @author Hilario Seibel Junior e Davi Henrique Comério e Gian Luca Decote Paneto Neves
+ * @author Hilario Seibel Junior e Davi Henrique Comério e Gian Lucca Decoté Paneto Neves
  */
 public class Entrada {
     public Scanner input;
@@ -78,13 +78,11 @@ public class Entrada {
                 "1) Cadastrar Cliente\n" +
                 "2) Cadastrar Vendedor\n" +
                 "3) Cadastrar Gerente\n" +
-                "4) Cadastrar Veículo Elétrico\n" +
-                "6) Cadastrar Veículo A Combustão\n" +
-                "7) Cadastrar Veículo Híbrido\n" +
-                "8) Cadastrar Venda\n" +
-                "9) Histórico de Vendas Mensal\n" +
-                "10) Histórico de Vendas Anual\n" +
-                "11) Histórico de Vendas do Vendedor:\n" +
+                "4) Cadastrar Veículo\n" +
+                "5) Cadastrar Venda\n" +
+                "6) Relatório de Vendas Mensal\n" +
+                "7) Relatório de Vendas Anual\n" +
+                "8) Relatório de Vendas do Vendedor:\n" +
                 "0) Sair\n";
 
         int op = this.lerInteiro(msg);
@@ -122,4 +120,91 @@ public class Entrada {
         }
     }
 
+    public void cadVendedor(Sistema s) {
+        s.listarVendedores();
+
+        String nome = this.lerLinha("Digite o nome do vendedor: ");
+        String cpf = this.lerLinha("Digite o cpf do vendedor: ");
+        int dia = this.lerInteiro("Digite o dia do nascimento do vendedor: ");
+        int mes = this.lerInteiro("Digite o mês do nascimento do vendedor: ");
+        int ano = this.lerInteiro("Digite o ano do nascimento do vendedor: ");
+        double salario = this.lerDouble("Digite o salário mensal fixo do vendedor: ");
+        double comissao = this.lerDouble("Digite o percentual de comissão deste vendedor: ");
+
+        if (s.localizarVendedor(cpf) == null) { // Garantindo que o não CPF esteja duplicado.
+            Vendedor v = new Vendedor(nome, cpf, dia, mes, ano, salario, comissao);
+            s.adicionar(v);
+        }
+        else {
+            System.out.println("Erro: CPF duplicado. Vendedor não adicionado.");
+        }
+    }
+
+    public void cadGerente(Sistema s) {
+        s.listarClientes();
+
+        String nome = this.lerLinha("Digite o nome do gerente: ");
+        String cpf = this.lerLinha("Digite o cpf do gerente: ");
+        int dia = this.lerInteiro("Digite o dia do nascimento do gerente: ");
+        int mes = this.lerInteiro("Digite o mês do nascimento do gerente: ");
+        int ano = this.lerInteiro("Digite o ano do nascimento do gerente: ");
+        double salario = this.lerDouble("Digite o salário mensal fixo do gerente: ");
+        String senha = this.lerLinha("Digite a senha do gerente: ");
+
+        if (s.localizarGerente(cpf) == null) { // Garantindo que o não CPF esteja duplicado.
+            Gerente g = new Gerente(nome, cpf, dia, mes, ano, salario, senha);
+            s.adicionar(g);
+        }
+        else {
+            System.out.println("Erro: CPF duplicado. Gerente não adicionado.");
+        }
+    }
+
+    public void cadVeiculo(Sistema s) {
+        s.listarVeiculos();
+
+        String marca = this.lerLinha("Digite a Marca do veículo: ");
+        String modelo = this.lerLinha("Digite o modelo do veículo: ");
+        int anoFab = this.lerInteiro("Digite o ano de fabricação do veículo: ");
+        int mesFab = this.lerInteiro("Digite o mês de fabricação do veículo: ");
+        int anoMod = this.lerInteiro("Digite o ano do modelo do veículo: ");
+        double valor = this.lerDouble("Digite o valor do veículo: ");
+        int tipo = this.lerInteiro("Escolha o tipo do veículo:\n" + 
+                        "1) Elétrico\n" + 
+                        "2) Combustão\n" + 
+                        "3) Híbrido:\n");
+        switch (tipo) {
+            case 1 -> {
+                int autonomiaBat = this.lerInteiro("Digite a autonomia da bateria (em km): ");
+                int capacidadeBat = this.lerInteiro("Digite a capacidade da bateria (em kWh): ");
+                Eletrico v = new Eletrico(marca, modelo, anoFab, mesFab, anoMod, valor, autonomiaBat, capacidadeBat);
+                s.adicionar(v);
+            }
+            case 2 -> {
+                int autonomiaComb = this.lerInteiro("Digite a autonomia do motor (em km): ");
+                int capacidadeComb = this.lerInteiro("Digite a capacidade do tanque (em litros): ");
+                Combustao v = new Combustao(marca, modelo, anoFab, mesFab, anoMod, valor, autonomiaComb, capacidadeComb);
+                s.adicionar(v);
+            }
+            case 3 -> {
+                int autonomiaComb = this.lerInteiro("Digite a autonomia do motor (em km): ");
+                int capacidadeComb = this.lerInteiro("Digite a capacidade do tanque (em litros): ");
+                int autonomiaBat = this.lerInteiro("Digite a autonomia da bateria (em km): ");
+                int capacidadeBat = this.lerInteiro("Digite a capacidade da bateria (em kWh): ");
+                Hibrido v = new Hibrido(marca, modelo, anoFab, mesFab, anoMod, valor, autonomiaComb, capacidadeComb, autonomiaBat, capacidadeBat);
+                s.adicionar(v);
+            }
+        }
+    }
+
+    public void cadVenda(Sistema s) {
+        s.listarVendedores();
+
+
+        s.listarVeiculos();
+
+
+        s.listarClientes();
+
+    }
 }
