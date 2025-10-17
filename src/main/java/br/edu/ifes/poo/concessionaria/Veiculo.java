@@ -19,15 +19,18 @@ public class Veiculo {
     }
     
     // Aqui vai os gets que vamos precisar
+    public double getValor() {
+        return this.valor;
+    }
 
     // Metodos
-    public int getAutonomia() {
-        return 0;
+    public double getAutonomia() {
+        return 0.0;
     }
     
     @Override
     public String toString() {
-        return this.marca + " " + this.modelo + " " + this.anoFab + "/" + this.anoMod + " - Autonomia: " + this.getAutonomia() + "km";
+        return this.marca + " " + this.modelo + " " + this.anoMod + "/" + this.anoFab + " - Autonomia: " + this.getAutonomia() + "km";
     }
     
 }

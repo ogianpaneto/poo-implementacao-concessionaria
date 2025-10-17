@@ -15,8 +15,8 @@ public class Combustao extends Veiculo {
 
     // Metodos
     @Override
-    public int getAutonomia() {
-        return (int)this.autonomiaComb;
+    public double getAutonomia() {
+        return this.autonomiaComb;
     }
     
     @Override

@@ -20,13 +20,13 @@ public class Hibrido extends Veiculo {
 
     // Metodos
     @Override
-    public int getAutonomia() {
-        return (int)this.autonomiaBat + (int)this.autonomiaComb; /* Não sei se isso ta certo, vamo conferir melhor dps, tenho que ver qual é o conceito de autonomia pra hibrido*/
+    public double getAutonomia() {
+        return this.autonomiaBat + this.autonomiaComb; 
     }
     
     @Override
     public String toString() {
-        return "";
+        return super.toString() + " (Híbrido)";
     }
     
 }

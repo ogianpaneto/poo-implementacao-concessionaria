@@ -15,8 +15,8 @@ public class Eletrico extends Veiculo {
     
     // Metodos
     @Override
-    public int getAutonomia() {
-        return (int)this.autonomiaBat;
+    public double getAutonomia() {
+        return this.autonomiaBat;
     }
     
     @Override

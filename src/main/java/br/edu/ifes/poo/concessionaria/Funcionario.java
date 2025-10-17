@@ -16,8 +16,4 @@ public class Funcionario extends Pessoa {
         return this.salario;
     }
     
-    @Override
-    public String toString() {
-        return "";
-    }
 }

@@ -26,7 +26,16 @@ public class Pessoa {
     }
     // Arrumar o getIdade (esqueci a logica pra calcular a idade)
     public int getIdade(Data hoje){
-        return 1; 
+        int idade = hoje.getAno() - nasc.getAno();
+        if (hoje.getMes() < nasc.getMes()) {
+            return idade --;
+        }
+        else if (hoje.getMes() == nasc.getMes()) {
+            if (hoje.getDia() < nasc.getDia()) {
+                return idade --;
+            }
+        }
+        return idade;
     }
     
     @Override

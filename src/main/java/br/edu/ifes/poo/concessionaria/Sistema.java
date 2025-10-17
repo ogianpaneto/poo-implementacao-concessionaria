@@ -4,17 +4,41 @@ import java.util.ArrayList;
 
 public class Sistema {
     private ArrayList<Cliente> clientes;
+    private ArrayList<Veiculo> veiculos;
+    private ArrayList<Vendedor> vendedores;
+    private ArrayList<Gerente> gerentes;
 
     public Sistema() {
         this.clientes = new ArrayList<>();
+        this.veiculos = new ArrayList<>();
+        this.vendedores = new ArrayList<>();
+        this.gerentes = new ArrayList<>();
     }
 
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
+    public ArrayList<Veiculo> getVeiculos() {
+        return veiculos;
+    }
+    public ArrayList<Vendedor> getVendedores() {
+        return vendedores;
+    }
+    public ArrayList<Gerente> getGerentes() {
+        return gerentes;
+    }
 
     public void adicionar(Cliente cliente){
         this.clientes.add(cliente);
+    }
+    public void adicionar(Veiculo veiculo){
+        this.veiculos.add(veiculo);
+    }
+    public void adicionar(Vendedor vendedor){
+        this.vendedores.add(vendedor);
+    }
+    public void adicionar(Gerente gerente){
+        this.gerentes.add(gerente);
     }
 
     public void listarClientes() {
@@ -29,6 +53,42 @@ public class Sistema {
             }
         }
     }
+    public void listarVeiculos() {
+        System.out.println("Veículos cadastrados:");
+
+        if (veiculos.isEmpty()) {
+            System.out.println("Nenhum veículo cadastrado");
+        }
+        else {
+            for (Veiculo c : this.veiculos) {
+                System.out.println(c);
+            }
+        }
+    }
+    public void listarVendedores() {
+        System.out.println("Vendedores cadastrados:");
+
+        if (vendedores.isEmpty()) {
+            System.out.println("Nenhum vendedor cadastrado");
+        }
+        else {
+            for (Vendedor c : this.vendedores) {
+                System.out.println(c);
+            }
+        }
+    }
+    public void listarGerentes() {
+        System.out.println("Gerentes cadastrados:");
+
+        if (gerentes.isEmpty()) {
+            System.out.println("Nenhum gerente cadastrado");
+        }
+        else {
+            for (Gerente c : this.gerentes) {
+                System.out.println(c);
+            }
+        }
+    }
 
     public Cliente localizarCliente(String cpf) {
         for (Cliente c : this.clientes) {
@@ -38,5 +98,46 @@ public class Sistema {
         }
         return null;
     }
+    public Vendedor localizarVendedor(String cpf) {
+        for (Vendedor c : this.vendedores) {
+            if (c.getCpf().equals(cpf)) {
+                return c;
+            }
+        }
+        return null;
+    }
+    public Gerente localizarGerente(String cpf) {
+        for (Gerente c : this.gerentes) {
+            if (c.getCpf().equals(cpf)) {
+                return c;
+            }
+        }
+        return null;
+    }
 
+    public void atribuirVendaVendedor(Venda venda, Vendedor vendedor) {
+        vendedor.addVenda(venda);
+    }
+
+    public void relatorio(int mes, int ano) {
+        double total = 0.0;
+        
+        System.out.println("*** RELATÓRIO DE VENDAS MENSAL DE " + mes + "/" + ano + " ***");
+        for (Vendedor vdo: this.vendedores) {
+            for (Venda vda: vdo.getVendidos()) {
+                if (vda.getData().getAno() == ano && vda.getData().getMes() == mes) {
+                    System.out.println("Vendedor: " + vdo.nome + "(Salário neste mês: R$" + vdo.getSalario(mes, ano) + ")");
+                    
+                    total += vda.valor();
+                }
+            }
+        }
+        System.out.println("Total: R$" + total);
+    }
+    public void relatorio(int ano) {
+        
+    }
+    public void relatorio(Vendedor vendedor) {
+        
+    }
 }

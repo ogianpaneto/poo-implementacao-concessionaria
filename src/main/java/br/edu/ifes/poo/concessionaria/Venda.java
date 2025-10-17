@@ -10,17 +10,29 @@ public class Venda {
     // Construtores
     
     // Aqui vai os gets que vamos precisar
-    
+    public Data getData() {
+        return this.d;
+    }
+
     // Metodos
-    public double valor(){
-        return 0.0;
+    public double valor() {
+        // retorna valor total da venda menos desconto
+        return this.veiculo.getValor() - desconto;
     }
-    
-    /*public String toString() {
-        return "Veículo: " + this.veiculo + 
+
+    public void setDesconto(double desconto, Gerente gerente, String senha) {
+        // se gerente for valido, seta o desconto
+        if (gerente.validarAcesso(senha)) {
+            this.desconto = desconto;
+        }
+        else {
+            this.desconto = 0.0;
+        }
     }
-    public void setDesconto(double desconto, gerente, senha) {
-        algo;
+
+    @Override
+    public String toString() {
+        // retorna string com informacoes da venda
+        return "Veiculo: " + this.veiculo.toString() + "\nCliente: " + this.cliente.toString() + "\nValor da venda: R$" + this.valor() + "\nData: " + this.d.toString();
     }
-    */
 }
