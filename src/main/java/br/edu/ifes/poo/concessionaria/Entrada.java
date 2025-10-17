@@ -141,7 +141,7 @@ public class Entrada {
     }
 
     public void cadGerente(Sistema s) {
-        s.listarClientes();
+        s.listarGerentes();
 
         String nome = this.lerLinha("Digite o nome do gerente: ");
         String cpf = this.lerLinha("Digite o cpf do gerente: ");
@@ -222,9 +222,11 @@ public class Entrada {
             if (v.getCpf().equals(cpfVend)) {
                 vendedor = v;
             }
-            // tratar erro
         }
-
+        if (vendedor == null) {
+            System.out.println("Error: CPF inválido");
+            return;
+        }
         s.listarVeiculos();
         int numVeic = lerInteiro("Escolha um veículo pelo número: ");
 
@@ -235,7 +237,11 @@ public class Entrada {
             if (c.getCpf().equals(cpfCliente)) {
                 cliente = c;
             }
-            // tratar erro
+        }
+        
+        if (cliente == null) {
+            System.out.println("Error: CPF inválido");
+            return;
         }
 
         double desconto = lerDouble("Digite o desconto (em R$): ");

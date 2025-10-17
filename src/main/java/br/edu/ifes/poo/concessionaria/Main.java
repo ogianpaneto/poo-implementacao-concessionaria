@@ -27,6 +27,8 @@ public class Main {
                     io.relatorioAnual(s); break;
                 case 8:
                     io.relatorioVendedor(s); break;
+                case 0:
+                    break;
                 default:
                     System.out.println("Opção inválida.");
                     break;
