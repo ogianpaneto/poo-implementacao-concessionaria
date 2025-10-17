@@ -8,7 +8,14 @@ public class Venda {
     private String chassi;
     
     // Construtores
-    
+    public Venda(Veiculo veiculo, Cliente cliente, double desconto, Data d, String chassi) {
+        this.veiculo = veiculo;
+        this.cliente = cliente;
+        this.desconto = desconto;
+        this.d = d;
+        this.chassi = chassi;
+    }
+
     // Aqui vai os gets que vamos precisar
     public Data getData() {
         return this.d;
@@ -43,10 +50,4 @@ public class Venda {
         // retorna string com informacoes da venda
         return "Veiculo: " + this.veiculo.toString() + "\nCliente: " + this.cliente.toString() + "\nValor da venda: R$" + this.valor() + "\nData: " + this.d.toString();
     }
-
-    // public String relat() {
-    //     String msg = "Vendedor: " + this.nome + "(Salário neste mês: R$" + this.getSalario(mes, ano) + ")" + "\n" +
-    //                 "Veículo: " + v.toString();
-    //     return msg;
-    // }
 }

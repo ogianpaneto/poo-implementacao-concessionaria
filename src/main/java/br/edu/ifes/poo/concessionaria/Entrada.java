@@ -198,13 +198,42 @@ public class Entrada {
     }
 
     public void cadVenda(Sistema s) {
+        
         s.listarVendedores();
-
+        String cpfVend = lerLinha("Digite o CPF do vendedor: ");
+        Vendedor vendedor = null;
+        for (Vendedor v: s.getVendedores()){
+            if (v.getCpf().equals(cpfVend)) {
+                vendedor = v;
+            }
+            // tratar erro
+        }
 
         s.listarVeiculos();
-
+        int numVeic = lerInteiro("Escolha um veículo pelo número: ");
 
         s.listarClientes();
+        String cpfCliente = lerLinha("Digite o CPF do cliente: ");
+        Cliente cliente = null;
+        for (Cliente c: s.getClientes()){
+            if (c.getCpf().equals(cpfCliente)) {
+                cliente = c;
+            }
+            // tratar erro
+        }
 
+        double desconto = lerDouble("Digite o desconto (em R$): ");
+        int dia = lerInteiro("Digite o dia da venda: ");
+        int mes = lerInteiro("Digite o mês da venda: ");
+        int ano = lerInteiro("Digite o ano da venda: ");
+        String chassi = lerLinha("Digite o chassi do veículo: ");
+
+        Data data = new Data(dia, mes, ano);
+
+        // desconto tem que ser settado por gerente
+        Venda v = new Venda(s.getVeiculos().get(numVeic-1), cliente, desconto, data, chassi);
+
+        //atribuir vendedor a venda
+        s.atribuirVendaVendedor(v, vendedor);
     }
 }
