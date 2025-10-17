@@ -7,14 +7,11 @@ public class Vendedor extends Funcionario {
     private ArrayList<Venda> vendidos;
     
     // Construtores
-    public Vendedor(String nome, String cpf, int dia, int mes, int ano, double salario, double comissao, ArrayList<Venda> vendidos) {
-        super(nome, cpf, dia, mes, ano, salario);
-        this.comissao = comissao;
-        this.vendidos = vendidos;
-    }
     public Vendedor(String nome, String cpf, int dia, int mes, int ano, double salario, double comissao) {
         super(nome, cpf, dia, mes, ano, salario);
         this.comissao = comissao;
+        this.vendidos = new ArrayList<>();
+        
     }
     
     // Aqui vai os gets que vamos precisar

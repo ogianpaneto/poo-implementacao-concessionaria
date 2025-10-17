@@ -130,7 +130,7 @@ public class Sistema {
         for (Vendedor vdo: this.vendedores) {
             for (Venda vda: vdo.getVendidos()) {
                 if (vda.getData().getAno() == ano && vda.getData().getMes() == mes) {
-                    System.out.println("Vendedor: " + vdo.nome + "(Salário neste mês: R$" + vdo.getSalario(mes, ano) + ")");
+                    System.out.println("Vendedor: " + vdo.getNome() + "(Salário neste mês: R$" + vdo.getSalario(mes, ano) + ")");
                     System.out.println("Veiculo: " + vda.getVeiculo().toString());
                     // conferir essa linha aqui depois
                     System.out.println("Cliente: " + vda.getCliente().toString());
@@ -150,7 +150,7 @@ public class Sistema {
         for (Vendedor vdo: this.vendedores) {
             for (Venda vda: vdo.getVendidos()) {
                 if (vda.getData().getAno() == ano) {
-                    System.out.println("Vendedor: " + vdo.nome);
+                    System.out.println("Vendedor: " + vdo.getNome());
                     System.out.println("Veiculo: " + vda.getVeiculo().toString());
                     // conferir essa linha aqui depois tb
                     System.out.println("Cliente: " + vda.getCliente().toString());

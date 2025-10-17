@@ -196,7 +196,23 @@ public class Entrada {
             }
         }
     }
+    
+    public void relatorioMensal(Sistema s) {
+        int mes = this.lerInteiro("Digite o mês: ");
+        int ano = this.lerInteiro("Digite o ano: ");
+        s.relatorio(mes, ano);
+    }
 
+    public void relatorioAnual(Sistema s) {
+        int ano = this.lerInteiro("Digite o ano: ");
+        s.relatorio(ano);
+    }
+
+    public void relatorioVendedor(Sistema s) {
+        String cpf = this.lerLinha("Digite o CPF do vendedor: ");
+        s.relatorio(cpf);
+    
+    }
     public void cadVenda(Sistema s) {
         
         s.listarVendedores();
@@ -229,10 +245,18 @@ public class Entrada {
         String chassi = lerLinha("Digite o chassi do veículo: ");
 
         Data data = new Data(dia, mes, ano);
-
         // desconto tem que ser settado por gerente
         Venda v = new Venda(s.getVeiculos().get(numVeic-1), cliente, desconto, data, chassi);
-
+//        Da uma olhada aqui
+        System.out.println(vendedor.getNome());
+        if (vendedor == null) {
+            System.out.println("Error: O cpf é invalido");
+            return; 
+        }
+        if (cliente == null) {
+            System.out.println("Error: O cpf é invalido");
+            return; 
+        }
         //atribuir vendedor a venda
         s.atribuirVendaVendedor(v, vendedor);
     }

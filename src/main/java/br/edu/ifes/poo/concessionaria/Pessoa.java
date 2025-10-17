@@ -28,11 +28,11 @@ public class Pessoa {
     public int getIdade(Data hoje){
         int idade = hoje.getAno() - nasc.getAno();
         if (hoje.getMes() < nasc.getMes()) {
-            return idade --;
+            return idade - 1;
         }
         else if (hoje.getMes() == nasc.getMes()) {
             if (hoje.getDia() < nasc.getDia()) {
-                return idade --;
+                return idade - 1;
             }
         }
         return idade;

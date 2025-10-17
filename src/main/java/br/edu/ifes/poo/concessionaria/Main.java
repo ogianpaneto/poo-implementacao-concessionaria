@@ -13,9 +13,23 @@ public class Main {
             switch(op) {
                 case 1:
                     io.cadCliente(s); break;
-                //case 2:
-                    //io.cadVendedor(s); break;
-                //case 3: ...
+                case 2:
+                    io.cadVendedor(s); break;
+                case 3: 
+                    io.cadGerente(s); break;
+                case 4:
+                    io.cadVeiculo(s); break;
+                case 5:
+                    io.cadVenda(s); break;
+                case 6:
+                    io.relatorioMensal(s); break;
+                case 7:
+                    io.relatorioAnual(s); break;
+                case 8:
+                    io.relatorioVendedor(s); break;
+                default:
+                    System.out.println("Opção inválida.");
+                    break;
             }
 
             op = io.menu();
