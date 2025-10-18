@@ -48,6 +48,6 @@ public class Venda {
     @Override
     public String toString() {
         // retorna string com informacoes da venda
-        return "Veiculo: " + this.veiculo.toString() + "\nCliente: " + this.cliente.toString() + "\nValor da venda: R$" + this.valor() + "\nData: " + this.d.toString();
+        return "Veiculo: " + veiculo + "\nCliente: " + cliente + "\nValor da venda: R$" + valor() + "\nData: " + d;
     }
 }

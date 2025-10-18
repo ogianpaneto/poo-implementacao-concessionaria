@@ -131,16 +131,12 @@ public class Sistema {
     public void relatorio(int mes, int ano) {
         double total = 0.0;
         
-        System.out.println("*** RELATÓRIO DE VENDAS MENSAL DE " + mes + "/" + ano + " ***");
+        System.out.println("RELATÓRIO DE VENDAS MENSAL DE " + mes + "/" + ano + ":");
         for (Vendedor vdo: this.vendedores) {
             for (Venda vda: vdo.getVendidos()) {
                 if (vda.getData().getAno() == ano && vda.getData().getMes() == mes) {
-                    System.out.println("Vendedor: " + vdo.getNome() + "(Salário neste mês: R$" + vdo.getSalario(mes, ano) + ")");
-                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
-                    // conferir essa linha aqui depois
-                    System.out.println("Cliente: " + vda.getCliente().toString());
-                    System.out.println("Valor da venda: R$" + vda.valor());
-                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println("Vendedor: " + vdo.getNome() + " (Salário neste mês: RS" + vdo.getSalario(mes, ano) + ")");
+                    System.out.println(vda);
                     System.out.println("***************************************");
                     total += vda.valor();
                 }
@@ -152,16 +148,12 @@ public class Sistema {
     public void relatorio(int ano) {
         double total = 0.0;
 
-        System.out.println("*** RELATÓRIO DE VENDAS ANUAL DE " + ano + " ***");
+        System.out.println("RELATÓRIO DE VENDAS ANUAL DE " + ano + ":");
         for (Vendedor vdo: this.vendedores) {
             for (Venda vda: vdo.getVendidos()) {
                 if (vda.getData().getAno() == ano) {
                     System.out.println("Vendedor: " + vdo.getNome());
-                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
-                    // conferir essa linha aqui depois tb
-                    System.out.println("Cliente: " + vda.getCliente().toString());
-                    System.out.println("Valor da venda: R$" + vda.valor());
-                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println(vda);
                     System.out.println("***************************************");
                     total += vda.valor();
                 }
@@ -183,14 +175,10 @@ public class Sistema {
         }
 
         double total = 0.0;
-        System.out.println("*** RELATÓRIO DE VENDAS DO VENDEDOR ***");
-        System.err.println("Vendas do vendedor " + vdo.getNome() + " :");
+        System.out.println("RELATÓRIO DE VENDAS DO VENDEDOR:");
+        System.out.println(" Vendas do vendedor " + vdo.getNome() + " :");
         for (Venda vda: vdo.getVendidos()) {
-                    System.out.println("Veiculo: " + vda.getVeiculo().toString());
-                    // conferir essa linha aqui depois tb
-                    System.out.println("Cliente: " + vda.getCliente().toString());
-                    System.out.println("Valor da venda: R$" + vda.valor());
-                    System.out.println("Data: " + vda.getData().toString());
+                    System.out.println(vda);
                     System.out.println("***************************************");
                     total += vda.valor();
         }
