@@ -101,6 +101,8 @@ public class Entrada {
      * Lê os dados de um novo Cliente e cadastra-o no sistema.
      * @param s: Um objeto da classe Sistema
      */
+    
+    /********************************* 1) CADASTRAR CLIENTE *********************************/
     public void cadCliente(Sistema s) {
         s.listarClientes();
 
@@ -120,6 +122,7 @@ public class Entrada {
         }
     }
 
+    /********************************* 2) CADASTRAR VENDEDOR *********************************/ 
     public void cadVendedor(Sistema s) {
         s.listarVendedores();
 
@@ -140,6 +143,7 @@ public class Entrada {
         }
     }
 
+    /********************************* 3) CADASTRAR GERENTE *********************************/
     public void cadGerente(Sistema s) {
         s.listarGerentes();
 
@@ -160,6 +164,8 @@ public class Entrada {
         }
     }
 
+
+    /********************************* 4) CADASTRAR VEÍCULO *********************************/
     public void cadVeiculo(Sistema s) {
         s.listarVeiculos();
 
@@ -196,23 +202,8 @@ public class Entrada {
             }
         }
     }
-    
-    public void relatorioMensal(Sistema s) {
-        int mes = this.lerInteiro("Digite o mês: ");
-        int ano = this.lerInteiro("Digite o ano: ");
-        s.relatorio(mes, ano);
-    }
 
-    public void relatorioAnual(Sistema s) {
-        int ano = this.lerInteiro("Digite o ano: ");
-        s.relatorio(ano);
-    }
-
-    public void relatorioVendedor(Sistema s) {
-        String cpf = this.lerLinha("Digite o CPF do vendedor: ");
-        s.relatorio(cpf);
-    
-    }
+    /********************************* 5) CADASTRAR VENDA *********************************/
     public void cadVenda(Sistema s) {
         
         s.listarVendedores();
@@ -265,5 +256,25 @@ public class Entrada {
         }
         //atribuir vendedor a venda
         s.atribuirVendaVendedor(v, vendedor);
+    }
+
+    /********************************* 6) RELATÓRIO DE VENDAS MENSAL *********************************/
+    public void relatorioMensal(Sistema s) {
+        int mes = this.lerInteiro("Digite o mês: ");
+        int ano = this.lerInteiro("Digite o ano: ");
+        s.relatorio(mes, ano);
+    }
+
+    /********************************* 7) RELATÓRIO DE VENDAS ANUAL *********************************/
+    public void relatorioAnual(Sistema s) {
+        int ano = this.lerInteiro("Digite o ano: ");
+        s.relatorio(ano);
+    }
+
+    /********************************* 8) RELATÓRIO DE VENDAS DO VENDEDOR *********************************/
+    public void relatorioVendedor(Sistema s) {
+        String cpf = this.lerLinha("Digite o CPF do vendedor: ");
+        s.relatorio(cpf);
+    
     }
 }
