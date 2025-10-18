@@ -17,6 +17,7 @@ public class Sistema {
         this.gerentes = new ArrayList<>();
     }
 
+    /********************************* GETTERS *********************************/
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
@@ -30,6 +31,7 @@ public class Sistema {
         return gerentes;
     }
 
+    /********************************* MÉTODOS DE ADICIONAR NO ARRAY *********************************/
     public void adicionar(Cliente cliente){
         this.clientes.add(cliente);
     }
@@ -43,6 +45,7 @@ public class Sistema {
         this.gerentes.add(gerente);
     }
 
+    /********************************* MÉTODOS DE LISTAGEM *********************************/
     public void listarClientes() {
         System.out.println("Clientes cadastrados:");
 
@@ -94,6 +97,7 @@ public class Sistema {
         }
     }
 
+    /********************************* MÉTODOS DE LOCALIZAÇÃO *********************************/
     public Cliente localizarCliente(String cpf) {
         for (Cliente c : this.clientes) {
             if (c.getCpf().equals(cpf)) {
@@ -123,6 +127,7 @@ public class Sistema {
         vendedor.addVenda(venda);
     }
 
+    /********************************* RELATÓRIO DE VENDAS MENSAL *********************************/
     public void relatorio(int mes, int ano) {
         double total = 0.0;
         
@@ -143,6 +148,7 @@ public class Sistema {
         }
         System.out.println("Total: R$" + total);
     }
+    /********************************* RELATÓRIO DE VENDAS ANUAL *********************************/
     public void relatorio(int ano) {
         double total = 0.0;
 
@@ -163,6 +169,7 @@ public class Sistema {
         }
         System.out.println("Total: R$" + total);
     }
+    /********************************* RELATÓRIO DE VENDAS VENDEDOR *********************************/
     public void relatorio(String cpf) {
         Vendedor vdo = null;
         for (Vendedor v: this.vendedores) {

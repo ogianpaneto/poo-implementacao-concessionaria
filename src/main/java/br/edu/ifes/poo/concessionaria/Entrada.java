@@ -174,6 +174,10 @@ public class Entrada {
         int anoFab = this.lerInteiro("Digite o ano de fabricação do veículo: ");
         int mesFab = this.lerInteiro("Digite o mês de fabricação do veículo: ");
         int anoMod = this.lerInteiro("Digite o ano do modelo do veículo: ");
+        if (anoMod > anoFab) {
+            System.out.println("Error: Incongruência nas datas de fabricação e modelo");
+            return;
+        }
         double valor = this.lerDouble("Digite o valor do veículo: ");
         int tipo = this.lerInteiro("Escolha o tipo do veículo:\n" + 
                         "1) Elétrico\n" + 
@@ -206,6 +210,7 @@ public class Entrada {
     /********************************* 5) CADASTRAR VENDA *********************************/
     public void cadVenda(Sistema s) {
         
+        // Define o vendedor responsável pela venda
         s.listarVendedores();
         String cpfVend = lerLinha("Digite o CPF do vendedor: ");
         Vendedor vendedor = null;
@@ -218,9 +223,17 @@ public class Entrada {
             System.out.println("Error: CPF inválido");
             return;
         }
+
+        // Define o veículo vendido
         s.listarVeiculos();
         int numVeic = lerInteiro("Escolha um veículo pelo número: ");
+        if (numVeic < 1 && numVeic > s.getVeiculos().size() ) {
+            System.out.println("Error: Opção de veículo inválida");
+            return;
+        }
+        Veiculo veiculo = s.getVeiculos().get(numVeic-1);
 
+        // Define o cliente que comprou o veículo
         s.listarClientes();
         String cpfCliente = lerLinha("Digite o CPF do cliente: ");
         Cliente cliente = null;
@@ -229,32 +242,29 @@ public class Entrada {
                 cliente = c;
             }
         }
-        
         if (cliente == null) {
             System.out.println("Error: CPF inválido");
             return;
         }
 
+        // Lê os dados da venda
         double desconto = lerDouble("Digite o desconto (em R$): ");
+        if (desconto > veiculo.getValor()) {
+            System.out.println("Error: Desconto maior que valor do produto");
+            return;
+        }
         int dia = lerInteiro("Digite o dia da venda: ");
         int mes = lerInteiro("Digite o mês da venda: ");
         int ano = lerInteiro("Digite o ano da venda: ");
         String chassi = lerLinha("Digite o chassi do veículo: ");
-
+        
         Data data = new Data(dia, mes, ano);
-        // desconto tem que ser settado por gerente
-        Venda v = new Venda(s.getVeiculos().get(numVeic-1), cliente, desconto, data, chassi);
-//        Da uma olhada aqui
+        Venda v = new Venda(veiculo, cliente, desconto, data, chassi);
+        
+        // Da uma olhada aqui
         System.out.println(vendedor.getNome());
-        if (vendedor == null) {
-            System.out.println("Error: O cpf é invalido");
-            return; 
-        }
-        if (cliente == null) {
-            System.out.println("Error: O cpf é invalido");
-            return; 
-        }
-        //atribuir vendedor a venda
+
+        // Atribui vendedor à venda
         s.atribuirVendaVendedor(v, vendedor);
     }
 
@@ -275,6 +285,5 @@ public class Entrada {
     public void relatorioVendedor(Sistema s) {
         String cpf = this.lerLinha("Digite o CPF do vendedor: ");
         s.relatorio(cpf);
-    
     }
 }
