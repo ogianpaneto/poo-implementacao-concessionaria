@@ -174,10 +174,10 @@ public class Entrada {
         int anoFab = this.lerInteiro("Digite o ano de fabricação do veículo: ");
         int mesFab = this.lerInteiro("Digite o mês de fabricação do veículo: ");
         int anoMod = this.lerInteiro("Digite o ano do modelo do veículo: ");
-        if (anoMod > anoFab) {
-            System.out.println("Error: Incongruência nas datas de fabricação e modelo");
-            return;
-        }
+//        if (anoMod > anoFab) {
+//            System.out.println("Error: Incongruência nas datas de fabricação e modelo");
+//            return;
+//        }
         double valor = this.lerDouble("Digite o valor do veículo: ");
         int tipo = this.lerInteiro("Escolha o tipo do veículo:\n" + 
                         "1) Elétrico\n" + 
