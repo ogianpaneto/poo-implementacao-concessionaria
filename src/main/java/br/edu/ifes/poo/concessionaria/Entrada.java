@@ -260,9 +260,6 @@ public class Entrada {
         
         Data data = new Data(dia, mes, ano);
         Venda v = new Venda(veiculo, cliente, desconto, data, chassi);
-        
-        // Da uma olhada aqui
-        System.out.println(vendedor.getNome());
 
         // Atribui vendedor à venda
         s.atribuirVendaVendedor(v, vendedor);
@@ -283,6 +280,7 @@ public class Entrada {
 
     /********************************* 8) RELATÓRIO DE VENDAS DO VENDEDOR *********************************/
     public void relatorioVendedor(Sistema s) {
+        s.listarVendedores();
         String cpf = this.lerLinha("Digite o CPF do vendedor: ");
         s.relatorio(cpf);
     }
