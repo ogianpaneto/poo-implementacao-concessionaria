@@ -2,6 +2,7 @@ package br.edu.ifes.poo.concessionaria;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -21,7 +22,7 @@ public class Entrada {
     public Entrada() {
         try {
             // Se houver um arquivo input.txt, o Scanner vai ler dele.
-            this.input = new Scanner(new FileInputStream("input.txt"));
+            this.input = new Scanner(new FileInputStream("inpdut.txt"));
         } catch (FileNotFoundException e) {
             // Caso contrário, vai ler do teclado.
             this.input = new Scanner(System.in);
@@ -106,13 +107,26 @@ public class Entrada {
     public void cadCliente(Sistema s) {
         s.listarClientes();
 
-        String nome = this.lerLinha("Digite o nome do cliente: ");
-        String cpf = this.lerLinha("Digite o cpf do cliente: ");
-        int dia = this.lerInteiro("Digite o dia do nascimento do cliente: ");
-        int mes = this.lerInteiro("Digite o mês do nascimento do cliente: ");
-        int ano = this.lerInteiro("Digite o ano do nascimento do cliente: ");
-        String email = this.lerLinha("Digite o email do cliente: ");
-
+        String cpf = null;
+        String nome = null;
+        String email = null;
+        int dia = 0;
+        int mes = 0;
+        int ano = 0;
+        try {
+            nome = this.lerLinha("Digite o nome do cliente: ");
+            cpf = this.lerLinha("Digite o cpf do cliente: ");
+            dia = this.lerInteiro("Digite o dia do nascimento do cliente: ");
+            mes = this.lerInteiro("Digite o mês do nascimento do cliente: ");
+            ano = this.lerInteiro("Digite o ano do nascimento do cliente: ");
+            email = this.lerLinha("Digite o email do cliente: ");
+        }
+        catch (NumberFormatException e) {
+            System.out.println("Error: Número inválido");
+        }
+        catch (StringIndexOutOfBoundsException | NullPointerException e) {
+            System.out.println("Error: Campo vazio");
+        }
         if (s.localizarCliente(cpf) == null) { // Garantindo que o não CPF esteja duplicado.
             Cliente c = new Cliente(nome, cpf, dia, mes, ano, email);
             s.adicionar(c);
@@ -126,14 +140,28 @@ public class Entrada {
     public void cadVendedor(Sistema s) {
         s.listarVendedores();
 
-        String nome = this.lerLinha("Digite o nome do vendedor: ");
-        String cpf = this.lerLinha("Digite o cpf do vendedor: ");
-        int dia = this.lerInteiro("Digite o dia do nascimento do vendedor: ");
-        int mes = this.lerInteiro("Digite o mês do nascimento do vendedor: ");
-        int ano = this.lerInteiro("Digite o ano do nascimento do vendedor: ");
-        double salario = this.lerDouble("Digite o salário mensal fixo do vendedor: ");
-        double comissao = this.lerDouble("Digite o percentual de comissão deste vendedor: ");
-
+        String cpf = null;
+        String nome = null;
+        int dia = 0;
+        int mes = 0;
+        int ano = 0;
+        double salario = 0;
+        double comissao = 0;
+        try {
+        nome = this.lerLinha("Digite o nome do vendedor: ");
+        cpf = this.lerLinha("Digite o cpf do vendedor: ");
+        dia = this.lerInteiro("Digite o dia do nascimento do vendedor: ");
+        mes = this.lerInteiro("Digite o mês do nascimento do vendedor: ");
+        ano = this.lerInteiro("Digite o ano do nascimento do vendedor: ");
+        salario = this.lerDouble("Digite o salário mensal fixo do vendedor: ");
+        comissao = this.lerDouble("Digite o percentual de comissão deste vendedor: ");
+        }
+        catch (NumberFormatException e) {
+            System.out.println("Error: Número inválido");
+        }
+        catch (StringIndexOutOfBoundsException | NullPointerException e) {
+            System.out.println("Error: Campo vazio");
+        }
         if (s.localizarVendedor(cpf) == null) { // Garantindo que o não CPF esteja duplicado.
             Vendedor v = new Vendedor(nome, cpf, dia, mes, ano, salario, comissao);
             s.adicionar(v);
