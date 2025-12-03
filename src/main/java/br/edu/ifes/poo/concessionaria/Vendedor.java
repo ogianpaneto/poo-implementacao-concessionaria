@@ -17,6 +17,9 @@ public class Vendedor extends Funcionario {
     public ArrayList<Venda> getVendidos() {
         return this.vendidos;
     }
+    public double getComissao() {
+        return this.comissao;
+    }
     @Override
     public double getSalario(int mes, int ano) {
         return this.salario + this.comissaoTotal(mes, ano);

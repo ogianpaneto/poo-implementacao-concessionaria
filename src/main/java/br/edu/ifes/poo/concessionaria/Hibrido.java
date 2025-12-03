@@ -22,6 +22,18 @@ public class Hibrido extends Veiculo {
     }
     
     /********************************* GETTERS *********************************/
+    public double getAutonomiaComb() {
+        return this.autonomiaComb;
+    }
+    public double getCapacidadeComb() {
+        return this.capacidadeComb;
+    }
+    public double getAutonomiaBat() {
+        return this.autonomiaBat;
+    }
+    public double getCapacidadeBat() {
+        return this.capacidadeBat;
+    }
     @Override
     public double getAutonomia() {
         return this.autonomiaBat + this.autonomiaComb; 

@@ -12,6 +12,12 @@ public class Eletrico extends Veiculo {
     }
     
     /********************************* GETTERS *********************************/
+    public double getAutonomiaBat() {
+        return this.autonomiaBat;
+    }
+    public double getCapacidadeBat() {
+        return this.capacidadeBat;
+    }
     @Override
     public double getAutonomia() {
         return this.autonomiaBat;

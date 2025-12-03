@@ -1,6 +1,6 @@
 package br.edu.ifes.poo.concessionaria;
 
-public class Veiculo {
+public abstract class Veiculo {
     protected String marca;
     protected String modelo;
     protected int anoFab;
@@ -30,6 +30,9 @@ public class Veiculo {
     }
     public int getAnoFabricacao() {
         return this.anoFab;
+    }
+    public int getMesFabricacao() {
+        return this.mesFab;
     }
     public String getMarca() {
         return this.marca;

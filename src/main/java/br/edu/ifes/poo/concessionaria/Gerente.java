@@ -9,7 +9,12 @@ public class Gerente extends Funcionario {
         this.senha = senha;
     }
 
-    /********************************* METODOS *********************************/
+    /********************************* GETTERS *********************************/
+    public String getSenha() {
+        return this.senha;
+    }
+
+    /********************************* METODOS *********************************/ 
     public boolean validarAcesso(String senha) {
         return this.senha.equals(senha);
     }

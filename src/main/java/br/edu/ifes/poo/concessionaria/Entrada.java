@@ -40,7 +40,7 @@ public class Entrada {
         String linha = this.input.nextLine();
 
         // Ignora linhas começando com #, que vão indicar comentários no arquivo de entrada:
-        while (linha.charAt(0) == '#') linha = this.input.nextLine();
+        while (linha.length() > 0 && linha.charAt(0) == '#') linha = this.input.nextLine();
         return linha;
     }
 
@@ -50,9 +50,14 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para int
      */
     private int lerInteiro(String msg) {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um inteiro e retorna este inteiro
-        String linha = this.lerLinha(msg);
-        return Integer.parseInt(linha);
+        while (true) {
+            try {
+                String linha = this.lerLinha(msg);
+                return Integer.parseInt(linha);
+            } catch (NumberFormatException e) {
+                System.out.println("Erro: Digite um número inteiro válido.");
+            }
+        }
     }
 
     /**
@@ -61,9 +66,14 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para double
      */
     private double lerDouble(String msg) {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um double e retorna este double
-        String linha = this.lerLinha(msg);
-        return Double.parseDouble(linha);
+        while (true) {
+            try {
+                String linha = this.lerLinha(msg);
+                return Double.parseDouble(linha);
+            } catch (NumberFormatException e) {
+                System.out.println("Erro: Digite um número decimal válido.");
+            }
+        }
     }
 
     /**
@@ -253,6 +263,7 @@ public class Entrada {
             System.out.println("Error: Desconto maior que valor do produto");
             return;
         }
+        
         int dia = lerInteiro("Digite o dia da venda: ");
         int mes = lerInteiro("Digite o mês da venda: ");
         int ano = lerInteiro("Digite o ano da venda: ");

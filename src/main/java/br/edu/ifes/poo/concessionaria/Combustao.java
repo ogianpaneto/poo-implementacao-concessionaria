@@ -12,6 +12,12 @@ public class Combustao extends Veiculo {
     }
 
     /********************************* MÉTODOS *********************************/
+    public double getAutonomiaComb() {
+        return this.autonomiaComb;
+    }
+    public double getCapacidadeComb() {
+        return this.capacidadeComb;
+    }
     @Override
     public double getAutonomia() {
         return this.autonomiaComb;

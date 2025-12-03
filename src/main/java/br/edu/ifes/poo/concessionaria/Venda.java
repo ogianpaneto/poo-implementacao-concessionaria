@@ -26,6 +26,12 @@ public class Venda {
     public Cliente getCliente() {
         return this.cliente;
     }
+    public double getDesconto() {
+        return this.desconto;
+    }
+    public String getChassi() {
+        return this.chassi;
+    }
 
     /********************************* SETTERS *********************************/
     public void setDesconto(double desconto, Gerente gerente, String senha) {

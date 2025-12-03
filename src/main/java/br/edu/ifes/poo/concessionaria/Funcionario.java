@@ -1,6 +1,6 @@
 package br.edu.ifes.poo.concessionaria;
 
-public class Funcionario extends Pessoa {
+public abstract class Funcionario extends Pessoa {
     protected double salario;
 
     /********************************* CONSTRUTORES *********************************/
