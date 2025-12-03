@@ -236,8 +236,12 @@ public class Entrada {
 
         // Define o veículo vendido
         s.listarVeiculos();
+        if (s.getVeiculos().isEmpty()) {
+            System.out.println("Error: Nenhum veículo cadastrado");
+            return;
+        }
         int numVeic = lerInteiro("Escolha um veículo pelo número: ");
-        if (numVeic < 1 && numVeic > s.getVeiculos().size() ) {
+        if (numVeic < 1 || numVeic > s.getVeiculos().size()) {
             System.out.println("Error: Opção de veículo inválida");
             return;
         }
